@@ -12,11 +12,11 @@ namespace exercise.webapi.Data
         {
 
         }
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        /*protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             base.OnConfiguring(optionsBuilder);
-            optionsBuilder.UseInMemoryDatabase("Library");
-        }
+            optionsBuilder.UseNpgsql("DefaultConnectionString");
+        }*/
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
