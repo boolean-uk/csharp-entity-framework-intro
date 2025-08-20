@@ -5,6 +5,7 @@ using System.Reflection.Emit;
 
 namespace exercise.webapi.Data
 {
+    // This class manages the connection to the data store and maps the models Author and Book to database tables
     public class DataContext : DbContext
     {
 
@@ -12,11 +13,13 @@ namespace exercise.webapi.Data
         {
 
         }
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            base.OnConfiguring(optionsBuilder);
-            optionsBuilder.UseInMemoryDatabase("Library");
-        }
+        // commented out so that it doesnt ovveride the configuartion in proram.cs
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    base.OnConfiguring(optionsBuilder);
+        //    // optionsBuilder.UseInMemoryDatabase("Library");
+
+        //}
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -26,7 +29,7 @@ namespace exercise.webapi.Data
             modelBuilder.Entity<Book>().HasData(seeder.Books);
 
         }
-        public DbSet<Author> Authors { get; set; }
-        public DbSet<Book> Books { get; set; }
+        public DbSet<Author> Authors { get; set; } // The DbSet for Author entities - is initialized by the seeder
+        public DbSet<Book> Books { get; set; } // The DbSet for Book entities - is initialized by the seeder
     }
 }
