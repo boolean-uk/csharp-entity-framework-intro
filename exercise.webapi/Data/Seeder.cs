@@ -1,9 +1,11 @@
 ﻿using exercise.webapi.Models;
+using exercise.webapi.Repository;
 
 namespace exercise.webapi.Data
 {
     public class Seeder
     {
+
         private List<string> _firstnames = new List<string>()
         {
             "Audrey",
