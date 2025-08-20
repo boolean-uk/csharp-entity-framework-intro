@@ -4,8 +4,8 @@ namespace exercise.webapi.Repository
 {
     public interface IAuthorRepository
     {
-        public Task<IEnumerable<AuthorGet>> GetAllAuthors();
+        public Task<IEnumerable<AuthorWithBooksGet>> GetAllAuthors();
 
-        public Task<AuthorGet> GetAuthor(int id);
+        public Task<AuthorWithBooksGet> GetAuthor(int id);
     }    
 }

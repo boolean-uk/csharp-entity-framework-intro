@@ -15,6 +15,7 @@ namespace exercise.webapi.Repository
         {
             _db = db;
         }
+
         private AuthorGet GetAuthorGet(int id)
         {
             AuthorGet showAuthor = new AuthorGet();
@@ -60,8 +61,6 @@ namespace exercise.webapi.Repository
             }
             return showBook;
         }
-
-
 
         public async Task<BookGet> UpdateBook(int bookId, int authorId)
         {

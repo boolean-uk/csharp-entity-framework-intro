@@ -95,6 +95,7 @@ namespace exercise.webapi.Data
                 author.FirstName = _firstnames[authorRandom.Next(_firstnames.Count)];
                 author.LastName = _lastnames[authorRandom.Next(_lastnames.Count)];
                 author.Email = $"{author.FirstName}.{author.LastName}@{_domain[authorRandom.Next(_domain.Count)]}".ToLower();
+                author.Books = new List<Book>();
                 _authors.Add(author);
             }
 
@@ -107,6 +108,12 @@ namespace exercise.webapi.Data
                 book.AuthorId = _authors[authorRandom.Next(_authors.Count)].Id;
                 //book.Author = authors[book.AuthorId-1];
                 _books.Add(book);
+               /* var author = _authors.Find(a => a.Id == book.AuthorId);
+                if (author != null)
+                {
+                    author.Books.Add(book);
+                }
+               */
             }
 
 
