@@ -77,7 +77,14 @@ namespace exercise.webapi.Data
             "Leopards"
         };
 
+
+        private List<String> _FirstPublisher = new List<String> { "Bright", "Silent", "Golden", "Curious", "Ancient", "Modern", "Wild", "Blue", "Crimson", "Oyvinds", "Tims" };
+        private List<String> _SecondPublisher = new List<String> { "", "Quill", "Press", "Books", "Book", "Ink", "Stories", "Pages", "Tales", "Scroll", "Library", "Random" };
+        private List<String> _ThirdPublisher = new List<String> { "Publishing", "Publishers", "Education", "House", "Group", "Media", "Works", "Studio", "Press" };
+
+
         private List<Author> _authors = new List<Author>();
+        private List<Publisher> _publishers = new List<Publisher>();
         private List<Book> _books = new List<Book>();
 
         public Seeder()
@@ -85,7 +92,7 @@ namespace exercise.webapi.Data
 
             Random authorRandom = new Random();
             Random bookRandom = new Random();
-
+            Random publisherRandom = new Random();
 
 
             for (int x = 1; x < 250; x++)
@@ -98,6 +105,17 @@ namespace exercise.webapi.Data
                 _authors.Add(author);
             }
 
+            for (int z = 1; z < 250; z++)
+            {
+                Publisher publisher = new Publisher();
+                publisher.Id = z;
+                string first = _FirstPublisher[publisherRandom.Next(_FirstPublisher.Count)];
+                string second = _SecondPublisher[publisherRandom.Next(_SecondPublisher.Count)];
+                string third = _ThirdPublisher[publisherRandom.Next(_ThirdPublisher.Count)];
+                publisher.Name = $"{first}{(string.IsNullOrWhiteSpace(second) ? "" : " " + second)} {third}".ToLower();
+                _publishers.Add(publisher);
+            }
+
 
             for (int y = 1; y < 250; y++)
             {
@@ -105,13 +123,17 @@ namespace exercise.webapi.Data
                 book.Id = y;
                 book.Title = $"{_firstword[bookRandom.Next(_firstword.Count)]} {_secondword[bookRandom.Next(_secondword.Count)]} {_thirdword[bookRandom.Next(_thirdword.Count)]}";
                 book.AuthorId = _authors[authorRandom.Next(_authors.Count)].Id;
+                book.PublisherId = _publishers[publisherRandom.Next(_publishers.Count)].Id;
+                //_publishers.Find(publisher => publisher.Id == book.PublisherId).BookIds.Add(book.Id);
                 //book.Author = authors[book.AuthorId-1];
                 _books.Add(book);
             }
-
-
         }
+
         public List<Author> Authors { get { return _authors; } }
         public List<Book> Books { get { return _books; } }
+        public List<Publisher> Publishers { get { return _publishers; } }
+
+        
     }
 }
