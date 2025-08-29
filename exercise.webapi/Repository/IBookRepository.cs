@@ -4,6 +4,9 @@ namespace exercise.webapi.Repository
 {
     public interface IBookRepository
     {
-        public Task<IEnumerable<Book>> GetAllBooks();
+        Task<IEnumerable<Book>> GetAllBooks();
+        Task<Book> CreateBook(Book book, List<int> authorIds);
+        Task<Book?> UpdateBook(int id, BookDTO dto);
+        Task<bool> DeleteBook(int bookId);
     }
 }
