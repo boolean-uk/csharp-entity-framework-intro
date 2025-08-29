@@ -13,37 +13,83 @@ namespace exercise.webapi.Endpoints
             app.MapDelete("/books/{id}", DeleteBook);
         }
 
+        // GET /books
         private static async Task<IResult> GetBooks(IBookRepository repo)
         {
             var books = await repo.GetAllBooks();
+
             var bookDTOs = books.Select(b => new BookDTO
-        {
-            Id = b.Id,
-            Title = b.Title,
-            AuthorId = b.AuthorId,
-            AuthorName = $"{b.Author.FirstName} {b.Author.LastName}"
-        });
+            {
+                Id = b.Id,
+                Title = b.Title,
+                Authors = b.BookAuthors
+                    .Select(ba => new AuthorDTO
+                    {
+                        Id = ba.Author.Id,
+                        FullName = $"{ba.Author.FirstName} {ba.Author.LastName}"
+                    })
+                    .ToList()
+            });
+
             return TypedResults.Ok(bookDTOs);
         }
 
-        private static async Task<IResult> CreateBook(Book book, IBookRepository repo)
+        // POST /books
+        private static async Task<IResult> CreateBook(BookDTO bookDto, IBookRepository repo)
         {
-            var created = await repo.CreateBook(book);
-            return TypedResults.Created($"/books/{created.Id}", created);
+            var book = new Book
+            {
+                Title = bookDto.Title,
+                BookAuthors = new List<BookAuthor>()
+            };
+
+            var created = await repo.CreateBook(book, bookDto.Authors.Select(a => a.Id).ToList());
+
+            // return as DTO (not raw EF entity)
+            var resultDto = new BookDTO
+            {
+                Id = created.Id,
+                Title = created.Title,
+                Authors = created.BookAuthors
+                    .Select(ba => new AuthorDTO
+                    {
+                        Id = ba.Author.Id,
+                        FullName = $"{ba.Author.FirstName} {ba.Author.LastName}"
+                    })
+                    .ToList()
+            };
+
+            return TypedResults.Created($"/books/{created.Id}", resultDto);
         }
 
-        private static async Task<IResult> UpdateBook(int id, Book book, IBookRepository repo)
+        // PUT /books/{id}
+        private static async Task<IResult> UpdateBook(int id, BookDTO bookDto, IBookRepository repo)
         {
-            book.Id = id;
-            var updated = await repo.UpdateBook(book);
-            return TypedResults.Ok(updated);
+            var updated = await repo.UpdateBook(id, bookDto);
+            if (updated == null)
+                return TypedResults.NotFound();
+
+            var resultDto = new BookDTO
+            {
+                Id = updated.Id,
+                Title = updated.Title,
+                Authors = updated.BookAuthors
+                    .Select(ba => new AuthorDTO
+                    {
+                        Id = ba.Author.Id,
+                        FullName = $"{ba.Author.FirstName} {ba.Author.LastName}"
+                    })
+                    .ToList()
+            };
+
+            return TypedResults.Ok(resultDto);
         }
 
+        // DELETE /books/{id}
         private static async Task<IResult> DeleteBook(int id, IBookRepository repo)
         {
             var deleted = await repo.DeleteBook(id);
             return deleted ? TypedResults.Ok() : TypedResults.NotFound();
         }
-
     }
 }

@@ -14,21 +14,7 @@ builder.Services.AddDbContext<DataContext>(opt =>
 
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 
-var app = builder.Build(); // Build app first
-
-// Seed the database
-using (var scope = app.Services.CreateScope())
-{
-    var context = scope.ServiceProvider.GetRequiredService<DataContext>();
-
-    if (!context.Authors.Any())
-    {
-        Seeder seeder = new Seeder();
-        context.Authors.AddRange(seeder.Authors);
-        context.Books.AddRange(seeder.Books);
-        context.SaveChanges();
-    }
-}
+var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {

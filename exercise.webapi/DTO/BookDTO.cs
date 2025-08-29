@@ -8,10 +8,7 @@ namespace exercise.webapi.Models
     {
         public int Id { get; set; }
         public string Title { get; set; }
-        public int AuthorId { get; set; }
-        public string AuthorName { get; set; }
-
-        // No cycle created due to BookDTO not calling AuthorDTO
+        public List<AuthorDTO> Authors { get; set; }
     }
     
 }
